@@ -1,281 +1,902 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Extasy MC | Welcome</title>
-    <!-- Favicon so the logo shows in the browser tab -->
-    <link rel="icon" href="images/image.png">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --cyan: #00e5ff; --orange: #ff8c00; --bg-main: #09090e; --bg-nav: rgba(12, 9, 20, 0.7);
-            --card-bg: rgba(255, 255, 255, 0.03); --border-light: rgba(255, 255, 255, 0.08);
-            --text-main: #f8fafc; --text-dim: #94a3b8;
-            --font-pixel: 'Press Start 2P', cursive; --font-ui: 'Inter', sans-serif;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        @keyframes spaceDrift { 0% { background-position: 50% 50%, 0px 0px; } 100% { background-position: 50% 50%, 1000px 1000px; } }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-        @keyframes pulse { 0% { transform: scale(0.9); opacity: 0.8; } 50% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(0.9); opacity: 0.8; } }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExtasySMP Store</title>
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --surface: #15171b;
+      --surface-2: #1b1e24;
+      --border: #262a32;
+      --text: #f3f4f6;
+      --muted: #8b92a0;
+      --plus: #f472b6;
+      --plusplus: #a78bfa;
+      --accent: #38bdf8;
+      --green: #4ade80;
+    }
 
-        body { 
-            background-color: var(--bg-main); 
-            background-image: radial-gradient(circle at 50% 30%, rgba(0, 229, 255, 0.08) 0%, transparent 60%), url('https://www.transparenttextures.com/patterns/stardust.png'); 
-            animation: spaceDrift 90s linear infinite; 
-            color: var(--text-main); font-family: var(--font-ui); overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; 
-        }
-        
-        nav { background: var(--bg-nav); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0, 229, 255, 0.2); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
-        .nav-left { display: flex; align-items: center; gap: 12px; text-decoration: none; } 
-        
-        /* Upgraded Nav Logo with glow and transition */
-        .nav-left img { 
-            width: 36px; height: 36px; 
-            border-radius: 50%; object-fit: cover; 
-            border: 2px solid var(--cyan); 
-            box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
-            transition: all 0.3s ease;
-        }
-        .nav-left:hover img {
-            transform: rotate(15deg) scale(1.15);
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.9);
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        /* Upgraded Nav Text with neon shadows */
-        .nav-logo-text { font-family: var(--font-pixel); font-size: 12px; } 
-        .nav-logo-text .extasy { color: var(--text-main); text-shadow: 0 2px 4px rgba(0,0,0,0.8); } 
-        .nav-logo-text .mc { color: var(--cyan); text-shadow: 0 0 12px rgba(0, 229, 255, 0.8); }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        .btn { font-family: var(--font-pixel); font-size: 10px; padding: 14px 20px; border-radius: 6px; border: none; color: white; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: 0.15s ease; text-shadow: 1px 1px 0px rgba(0,0,0,0.3); }
-        .btn-discord { background: #5865f2; box-shadow: 0 4px 0 #404eed; } 
-        .btn-red { background: #ef4444; box-shadow: 0 4px 0 #b91c1c; } 
-        .btn-dark { background: #1f2937; box-shadow: 0 4px 0 #111827; } 
-        .btn-orange { background: var(--orange); color: #000; box-shadow: 0 4px 0 #cc7000; text-shadow: none; }
-        .btn:active { transform: translateY(4px); box-shadow: 0 0px 0 transparent; } 
-        .btn:hover { filter: brightness(1.1); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: #101216;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e5e7eb;
+    }
 
-        .hero { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 20px 40px; }
-        .hero-logo-img { width: 170px; height: 170px; margin-bottom: 25px; border-radius: 50%; object-fit: cover; border: 3px solid var(--cyan); box-shadow: 0 0 35px rgba(0, 229, 255, 0.4), inset 0 0 20px rgba(0, 229, 255, 0.3); animation: float 4s ease-in-out infinite; }
-        .hero-title { font-family: var(--font-pixel); font-size: 32px; margin-bottom: 20px; background: linear-gradient(90deg, #00e5ff 0%, #ff8c00 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -1px; line-height: 1.4; }
-        .hero-subtitle { color: var(--text-dim); font-size: 16px; max-width: 550px; line-height: 1.6; margin-bottom: 35px; }
-        .hero-btn-group { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; justify-content: center; }
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-        .dot { width: 12px; height: 12px; border-radius: 50%; background: #94a3b8; box-shadow: 0 0 10px #94a3b8; animation: pulse 2s infinite; }
-        .dot.online { background: #4ade80; box-shadow: 0 0 15px #4ade80; }
-        .dot.offline { background: #ef4444; box-shadow: 0 0 15px #ef4444; }
+    /* Header */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(14, 15, 17, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
 
-        .ip-card { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(10px); border: 1px solid rgba(0, 229, 255, 0.3); padding: 20px 40px; border-radius: 12px; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .ip-card:hover { border-color: var(--cyan); background: rgba(0, 229, 255, 0.08); transform: translateY(-3px); }
-        .ip-card .java { color: var(--cyan); font-family: var(--font-pixel); font-size: 12px; }
-        .ip-card .bedrock { color: var(--orange); font-family: var(--font-pixel); font-size: 10px; }
-        .ip-hint { font-size: 10px; color: #94a3b8; font-weight: 500; margin-top: 5px; }
+    .topbar-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-        .content-wrapper { padding: 40px 5% 100px; max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 60px; text-align: center; }
-        .section-title { font-family: var(--font-pixel); font-size: 18px; color: white; margin-bottom: 30px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
 
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px; }
-        .stat-card { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(12px); border: 1px solid rgba(0, 229, 255, 0.15); border-radius: 12px; padding: 30px 20px; text-align: center; transition: 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .stat-card:hover { border-color: var(--cyan); background: rgba(0, 229, 255, 0.05); transform: translateY(-5px); }
-        .stat-icon { font-size: 35px; color: var(--cyan); margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(0,229,255,0.4)); }
-        .stat-label { font-size: 13px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px; font-weight: 700; }
-        .stat-value { font-family: var(--font-pixel); font-size: 16px; color: white; display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: #1f242d;
+      border: 1px solid #323946;
+      color: var(--accent);
+      font-size: 14px;
+    }
 
-        .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; text-align: left; }
-        .rule-card { background: var(--card-bg); backdrop-filter: blur(8px); border: 1px solid var(--border-light); padding: 25px; border-radius: 12px; display: flex; gap: 15px; align-items: center; transition: 0.3s; }
-        .rule-card:hover { border-color: var(--cyan); background: rgba(0, 229, 255, 0.03); transform: translateY(-3px); }
-        .rule-icon { font-size: 24px; color: var(--cyan); width: 30px; text-align: center; }
-        .rule-text { font-size: 14px; color: var(--text-main); line-height: 1.6; }
+    .nav {
+      display: flex;
+      gap: 22px;
+    }
 
-        .hiring-card { background: linear-gradient(135deg, rgba(0, 229, 255, 0.05), rgba(255, 140, 0, 0.05)); border: 2px dashed var(--orange); border-radius: 16px; padding: 50px 30px; display: flex; flex-direction: column; align-items: center; transition: 0.3s; max-width: 600px; margin: 0 auto; }
-        .hiring-card:hover { border-color: var(--cyan); box-shadow: 0 0 30px rgba(0, 229, 255, 0.1); }
-        .hiring-card i { font-size: 40px; color: var(--orange); margin-bottom: 20px; }
-        .hiring-card h3 { font-family: var(--font-pixel); font-size: 14px; margin-bottom: 15px; }
-        .hiring-desc { font-size: 15px; color: var(--text-dim); margin-bottom: 30px; line-height: 1.6; }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
 
-        footer { padding: 30px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); font-size: 13px; color: var(--text-dim); background: rgba(0,0,0,0.3); margin-top: auto; }
-        
-        #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--cyan); color: #000; padding: 12px 24px; border-radius: 6px; font-family: var(--font-pixel); font-size: 10px; font-weight: bold; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 2000; box-shadow: 0 5px 20px rgba(0, 229, 255, 0.4); }
-        #toast.show { transform: translateX(-50%) translateY(0); }
-        
-        @media (max-width: 768px) { .hero-title { font-size: 22px; } .nav-buttons { display: none; } }
-    </style>
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .ip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .ip-btn:hover {
+      border-color: #3a404c;
+      background: var(--surface-2);
+    }
+
+    .ip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .ip-hint {
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      padding-left: 6px;
+      border-left: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 36px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.5vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Rank Cards */
+    .ranks {
+      padding: 12px 0 48px;
+    }
+
+    .rank-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.featured {
+      border-color: #4c3f73;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rank-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 9px;
+      border-radius: 5px;
+    }
+
+    .rank-pill.plus {
+      color: var(--plus);
+      background: rgba(244, 114, 182, 0.12);
+      border: 1px solid rgba(244, 114, 182, 0.28);
+    }
+
+    .rank-pill.plusplus {
+      color: var(--plusplus);
+      background: rgba(167, 139, 250, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.34);
+    }
+
+    .card-sub {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .price-box {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .price {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .period {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .perks {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 24px;
+      display: grid;
+      gap: 11px;
+      font-size: 14px;
+      color: #d1d5db;
+      flex: 1;
+    }
+
+    .perks li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .perks li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      position: absolute;
+      left: 0;
+      top: 8px;
+    }
+
+    .card.featured .perks li::before {
+      background: var(--plusplus);
+    }
+
+    .card:not(.featured) .perks li::before {
+      background: var(--plus);
+    }
+
+    .buy-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 7px;
+      border: 1px solid #353a46;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .buy-btn:hover {
+      background: #232730;
+    }
+
+    .buy-btn.primary {
+      background: #f3f4f6;
+      color: #0e0f11;
+      border-color: #f3f4f6;
+    }
+
+    .buy-btn.primary:hover {
+      background: #e5e7eb;
+    }
+
+    .buy-btn.full {
+      margin-top: 10px;
+    }
+
+    /* Comparison Table */
+    .compare {
+      padding: 16px 0 56px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 13px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #121418;
+    }
+
+    .hi {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .mini-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-tag.plus { color: var(--plus); }
+    .mini-tag.plusplus { color: var(--plusplus); }
+
+    /* FAQ */
+    .faq {
+      padding: 8px 0 64px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 32px;
+    }
+
+    .faq h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .faq p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close-btn:hover { color: var(--text); }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .modal-summary {
+      margin: 0 0 16px;
+      font-size: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #101216;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .error {
+      min-height: 18px;
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: #f87171;
+    }
+
+    .order-result {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .order-result p {
+      margin: 0 0 6px;
+    }
+
+    .small {
+      font-size: 12px;
+    }
+
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .cmd-row code {
+      flex: 1;
+      padding: 8px 10px;
+    }
+
+    .copy-small {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-small:hover {
+      background: #252a34;
+    }
+
+    .cash {
+      color: #00d632;
+    }
+
+    .cash-code {
+      color: #00d632;
+      border-color: rgba(0, 214, 50, 0.35);
+    }
+
+    .cash-btn {
+      background: #00d632;
+      color: #07120a;
+      border-color: #00d632;
+      font-weight: 700;
+    }
+
+    .cash-btn:hover {
+      background: #00c22d;
+      border-color: #00c22d;
+    }
+
+    .link-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 14px;
+    }
+
+    .step-title {
+      margin: 0 0 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+      .rank-grid, .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        display: none;
+      }
+      .hero {
+        padding-top: 40px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">E</span>
+        <span class="brand-name">ExtasySMP</span>
+      </a>
+      <nav class="nav">
+        <a href="#ranks">Ranks</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="ip-btn" id="copyIpBtn" type="button" title="Click to copy server IP">
+        <span class="ip-dot"></span>
+        <span id="ipText">73.121.199.111</span>
+        <span class="ip-hint" id="ipHint">Copy</span>
+      </button>
+    </div>
+  </header>
 
-    <nav>
-        <a href="#" class="nav-left">
-            <img src="images/image.png" alt="Extasy Logo">
-            <div class="nav-logo-text"><span class="extasy">Extasy</span><span class="mc">MC</span></div>
-        </a>
-        <div class="nav-buttons">
-            <a href="https://discord.gg/85BmDpscMv" target="_blank" class="btn btn-discord"><i class="fab fa-discord"></i> Discord</a>
-        </div>
-    </nav>
-
+  <main>
     <section class="hero">
-        <img src="images/image.png" alt="Extasy Logo" class="hero-logo-img">
-        <h1 class="hero-title">Welcome to Extasy MC</h1>
-        <p class="hero-subtitle">Join ExtasyMC today!</p>
-        
-        <div class="hero-btn-group">
-            <a href="https://youtube.com/@Extxsy" target="_blank" class="btn btn-red">
-                <i class="fab fa-youtube"></i> YouTube
-            </a>
-            <a href="https://tiktok.com/@1.extxsy" target="_blank" class="btn btn-dark">
-                <i class="fab fa-tiktok"></i> TikTok
-            </a>
-            <a href="https://discord.gg/85BmDpscMv" target="_blank" class="btn btn-discord">
-                <i class="fab fa-discord"></i> Ban Appeal
-            </a>
-        </div>
-
-        <div class="ip-card" onclick="copyIP('play.extasy.click')">
-            <div class="java">JAVA: play.extasy.click</div>
-            <div class="bedrock">BEDROCK PORT: 19021</div>
-            <div class="ip-hint">CLICK TO COPY IP</div>
-        </div>
+      <div class="container">
+        <p class="eyebrow">Java 1.21.11 &middot; ViaVersion enabled</p>
+        <h1>One-time ranks. Yours forever.</h1>
+        <p class="lead">
+          Pay once on Cash App (<strong class="cash">$AxedYuEditz</strong>) and keep your rank permanently. No subscriptions, no renewals, no crates.
+        </p>
+      </div>
     </section>
 
-    <section class="content-wrapper">
-        
-        <div>
-            <h2 class="section-title">Live Server Status</h2>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <i class="fas fa-signal stat-icon"></i>
-                    <div class="stat-label">Status</div>
-                    <div class="stat-value" id="stat-status">
-                        <span class="dot" id="stat-dot"></span> Checking...
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <i class="fas fa-users stat-icon"></i>
-                    <div class="stat-label">Players Online</div>
-                    <div class="stat-value" id="stat-players" style="color: var(--cyan);">-- / --</div>
-                </div>
-                <div class="stat-card">
-                    <i class="fas fa-code-branch stat-icon"></i>
-                    <div class="stat-label">Server Version</div>
-                    <div class="stat-value" id="stat-version" style="color: var(--orange);">--</div>
-                </div>
+    <section id="ranks" class="ranks">
+      <div class="container rank-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="rank-pill plus">EXTASY+</span>
+              <p class="card-sub">For active grinders and traders.</p>
             </div>
-        </div>
-
-        <div>
-            <h2 class="section-title">Server Rules</h2>
-            <div class="rules-grid">
-                <div class="rule-card"><i class="fas fa-gavel rule-icon"></i><div class="rule-text">No griefing or stealing.</div></div>
-                <div class="rule-card"><i class="fas fa-shield-alt rule-icon"></i><div class="rule-text">No hacking or unfair client mods.</div></div>
-                <div class="rule-card"><i class="fas fa-video-slash rule-icon"></i><div class="rule-text">No stream sniping or harassment.</div></div>
-                <div class="rule-card"><i class="fas fa-user-secret rule-icon"></i><div class="rule-text">No doxxing or sharing private info.</div></div>
-                <div class="rule-card"><i class="fas fa-handshake rule-icon"></i><div class="rule-text">Respect staff decisions.</div></div>
+            <div class="price-box">
+              <span class="price">$4.99</span>
+              <span class="period">one-time</span>
             </div>
-        </div>
+          </div>
 
-        <div>
-            <h2 class="section-title">Staff Team</h2>
-            <div class="hiring-card">
-                <i class="fas fa-user-plus"></i>
-                <h3>WE ARE HIRING!</h3>
-                <p class="hiring-desc">We are currently looking for dedicated Moderators, Helpers, and Builders to join the ExtasyMC team. Do you have what it takes?</p>
-                <a href="https://discord.gg/85BmDpscMv" target="_blank" class="btn btn-orange">Apply in Discord</a>
+          <ul class="perks">
+            <li><strong>Passive Shards Anywhere</strong> &mdash; earn +2 shards every 60s across Overworld, Nether, End, and Spawn (not just /afk).</li>
+            <li><strong>9 Homes</strong> &mdash; up from 2 default homes.</li>
+            <li><strong>45 Auction House Slots</strong> &mdash; up from 12.</li>
+            <li><strong>45 Buy Order Slots</strong> &mdash; up from 10.</li>
+            <li><strong>+15% Sell Multiplier</strong> &mdash; stacks with your total-sold multiplier.</li>
+            <li><strong>EXTASY+ Chat &amp; Tab Prefix</strong> &mdash; clean pink tag in chat and player list.</li>
+          </ul>
+
+          <button class="buy-btn" data-rank="extasyplus" data-label="Extasy+" data-price="4.99" type="button">Buy Extasy+ &mdash; $4.99</button>
+        </article>
+
+        <article class="card featured">
+          <div class="card-head">
+            <div>
+              <span class="rank-pill plusplus">EXTASY++</span>
+              <p class="card-sub">Double shard rate and maximum limits.</p>
             </div>
-        </div>
+            <div class="price-box">
+              <span class="price">$9.99</span>
+              <span class="period">one-time</span>
+            </div>
+          </div>
 
+          <ul class="perks">
+            <li><strong>2x Passive Shards Anywhere</strong> &mdash; earn +4 shards every 60s anywhere on the server (double the standard rate).</li>
+            <li><strong>2x AFK Pool Shards</strong> &mdash; +4 shards every 60s inside the AFK Sanctuary too.</li>
+            <li><strong>27 Homes</strong> &mdash; room for bases, farms, and stashes.</li>
+            <li><strong>90 Auction House Slots</strong> &mdash; built for high-volume flipping.</li>
+            <li><strong>90 Buy Order Slots</strong> &mdash; run bulk material orders at once.</li>
+            <li><strong>+35% Sell Multiplier</strong> &mdash; stacks with your total-sold multiplier.</li>
+            <li><strong>EXTASY++ Chat &amp; Tab Prefix</strong> &mdash; bold purple tag in chat and player list.</li>
+          </ul>
+
+          <button class="buy-btn primary" data-rank="extasyplusplus" data-label="Extasy++" data-price="9.99" type="button">Buy Extasy++ &mdash; $9.99</button>
+        </article>
+      </div>
     </section>
 
-    <footer>&copy; 2026 Extasy MC. Not affiliated with Mojang AB.</footer>
-    <div id="toast">IP COPIED!</div>
+    <section id="compare" class="compare">
+      <div class="container">
+        <h2>Plan comparison</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Perk</th>
+                <th>Member</th>
+                <th>Extasy+</th>
+                <th>Extasy++</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Price</td>
+                <td class="muted">Free</td>
+                <td class="hi">$4.99 once</td>
+                <td class="hi">$9.99 once</td>
+              </tr>
+              <tr>
+                <td>AFK Zone Shards</td>
+                <td>+2 / min</td>
+                <td>+2 / min</td>
+                <td class="hi">+4 / min (2x)</td>
+              </tr>
+              <tr>
+                <td>Shards Outside /afk</td>
+                <td class="muted">&mdash;</td>
+                <td class="hi">+2 / min</td>
+                <td class="hi">+4 / min (2x)</td>
+              </tr>
+              <tr>
+                <td>Homes</td>
+                <td>2</td>
+                <td>9</td>
+                <td class="hi">27</td>
+              </tr>
+              <tr>
+                <td>Auction House Slots</td>
+                <td>12</td>
+                <td>45</td>
+                <td class="hi">90</td>
+              </tr>
+              <tr>
+                <td>Buy Order Slots</td>
+                <td>10</td>
+                <td>45</td>
+                <td class="hi">90</td>
+              </tr>
+              <tr>
+                <td>Bonus Sell Multiplier</td>
+                <td class="muted">&mdash;</td>
+                <td>+0.15x</td>
+                <td class="hi">+0.35x</td>
+              </tr>
+              <tr>
+                <td>Chat &amp; Tab Tag</td>
+                <td class="muted">None</td>
+                <td><span class="mini-tag plus">EXTASY+</span></td>
+                <td><span class="mini-tag plusplus">EXTASY++</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        // Copy IP logic
-        function copyIP(ipAddress) {
-            navigator.clipboard.writeText(ipAddress);
-            const toast = document.getElementById('toast');
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2500);
-        }
+    <section id="faq" class="faq">
+      <div class="container faq-grid">
+        <div>
+          <h3>How do I pay?</h3>
+          <p>Click Buy on the rank you want, type your exact Minecraft username, and send the one-time amount on Cash App to <strong class="cash">$AxedYuEditz</strong> with the generated note.</p>
+        </div>
+        <div>
+          <h3>Is it really a one-time payment?</h3>
+          <p>Yes. No monthly fees or renewals. Once your payment to $AxedYuEditz is confirmed, your rank stays on your account permanently.</p>
+        </div>
+        <div>
+          <h3>Do shards really drop anywhere?</h3>
+          <p>Yes. Extasy+ earns +2 shards every 60 seconds in any world. Extasy++ doubles that to +4 shards every 60 seconds everywhere, including /afk.</p>
+        </div>
+        <div>
+          <h3>Is ExtasySMP affiliated with Mojang?</h3>
+          <p>No. ExtasySMP is an independent Minecraft server and is not affiliated with Mojang Studios or Microsoft.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        async function checkServerStatus() {
-            const statusText = document.getElementById('stat-status');
-            const playersText = document.getElementById('stat-players');
-            const versionText = document.getElementById('stat-version');
-            
-            try {
-                let isOnline = false;
-                let onlinePlayers = 0;
-                let maxPlayers = 0;
-                let serverVersion = "Unknown";
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>ExtasySMP &middot; Server IP: <code>73.121.199.111</code> &middot; Cash App: <code class="cash-code">$AxedYuEditz</code></span>
+      <span class="muted">Not affiliated with Mojang AB.</span>
+    </div>
+  </footer>
 
-                // 1. Try checking Java status (mcstatus.io)
-                try {
-                    const res1 = await fetch('https://api.mcstatus.io/v2/status/java/play.extasy.click');
-                    const data1 = await res1.json();
-                    if (data1.online) {
-                        isOnline = true;
-                        onlinePlayers = data1.players.online;
-                        maxPlayers = data1.players.max;
-                        serverVersion = data1.version.name_clean || data1.version.name_raw || "Unknown";
-                    }
-                } catch (e) {}
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Pay with Cash App</h3>
+        <button class="close-btn" id="closeModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-summary">
+          Rank: <strong id="modalRankLabel">Extasy+</strong> &mdash;
+          <strong id="modalPrice">$4.99</strong>
+          <span class="muted">(one-time)</span>
+        </p>
 
-                // 2. If Java says offline, check the specific Bedrock port instantly
-                if (!isOnline) {
-                    try {
-                        const res2 = await fetch('https://api.mcstatus.io/v2/status/bedrock/play.extasy.click:19021');
-                        const data2 = await res2.json();
-                        if (data2.online) {
-                            isOnline = true;
-                            onlinePlayers = data2.players.online;
-                            maxPlayers = data2.players.max;
-                            serverVersion = data2.version.name || "Unknown";
-                        }
-                    } catch (e) {}
-                }
+        <label class="field-label" for="mcUsername">Minecraft Username</label>
+        <input class="input" id="mcUsername" type="text" placeholder="Exact Java IGN (3-16 chars)" maxlength="16" autocomplete="off">
+        <p class="error" id="usernameError"></p>
 
-                // 3. If BOTH say offline, fallback to the newest mcsrvstat API as a final check
-                if (!isOnline) {
-                    try {
-                        const res3 = await fetch('https://api.mcsrvstat.us/3/play.extasy.click');
-                        const data3 = await res3.json();
-                        if (data3.online) {
-                            isOnline = true;
-                            onlinePlayers = data3.players.online;
-                            maxPlayers = data3.players.max;
-                            serverVersion = (data3.version && data3.version.name_clean) ? data3.version.name_clean : data3.version || "Unknown";
-                        }
-                    } catch (e) {}
-                }
+        <button class="buy-btn cash-btn full" id="continueBtn" type="button">Generate Cash App Details</button>
 
-                // Finally update the HTML elements
-                if (isOnline) {
-                    statusText.innerHTML = `<span class="dot online"></span> ONLINE`;
-                    statusText.style.color = "#4ade80"; 
-                    playersText.innerText = `${onlinePlayers} / ${maxPlayers}`;
-                    
-                    if (serverVersion.length > 15) serverVersion = serverVersion.substring(0, 15) + "...";
-                    versionText.innerText = serverVersion;
-                } else {
-                    statusText.innerHTML = `<span class="dot offline"></span> OFFLINE`;
-                    statusText.style.color = "#ef4444"; 
-                    playersText.innerText = "0 / 0";
-                    versionText.innerText = "N/A";
-                }
-            } catch (error) {
-                statusText.innerHTML = `<span class="dot"></span> ERROR`;
-                statusText.style.color = "#94a3b8"; 
-                playersText.innerText = "-- / --";
-                versionText.innerText = "--";
-            }
-        }
+        <div class="order-result" id="orderResult" hidden>
+          <p class="step-title">Step 1: Copy this note for Cash App</p>
+          <div class="cmd-row">
+            <code id="noteText">Extasy+ - Player</code>
+            <button class="copy-small" id="copyNoteBtn" type="button">Copy</button>
+          </div>
 
-        checkServerStatus();
-        setInterval(checkServerStatus, 15000);
-    </script>
+          <p class="step-title" style="margin-top:14px;">Step 2: Send <strong id="resultAmt">$4.99</strong> to <strong class="cash">$AxedYuEditz</strong></p>
+          <div class="cmd-row">
+            <code>$AxedYuEditz</code>
+            <button class="copy-small" id="copyTagBtn" type="button">Copy</button>
+          </div>
+
+          <a class="buy-btn cash-btn full link-btn" id="openCashAppLink" href="https://cash.app/$AxedYuEditz/4.99" target="_blank" rel="noopener">
+            Open Cash App ($AxedYuEditz)
+          </a>
+
+          <p class="muted small" style="margin-top:10px;">
+            Put the note above in your Cash App payment so your rank gets added to <strong id="resultUser"></strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CASHTAG = "$AxedYuEditz";
+
+    let selectedRank = "extasyplus";
+    let selectedLabel = "Extasy+";
+    let selectedPrice = "4.99";
+
+    // Copy server IP
+    const copyIpBtn = document.getElementById("copyIpBtn");
+    const ipHint = document.getElementById("ipHint");
+    copyIpBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("73.121.199.111");
+        ipHint.textContent = "Copied";
+        setTimeout(() => (ipHint.textContent = "Copy"), 1800);
+      } catch {
+        ipHint.textContent = "73.121.199.111";
+      }
+    });
+
+    // Modal logic
+    const modal = document.getElementById("checkoutModal");
+    const closeModalBtn = document.getElementById("closeModal");
+    const mcUsername = document.getElementById("mcUsername");
+    const usernameError = document.getElementById("usernameError");
+    const orderResult = document.getElementById("orderResult");
+    const noteText = document.getElementById("noteText");
+    const openCashAppLink = document.getElementById("openCashAppLink");
+
+    function openModal(rank, label, price) {
+      selectedRank = rank;
+      selectedLabel = label;
+      selectedPrice = price;
+      document.getElementById("modalRankLabel").textContent = label;
+      document.getElementById("modalPrice").textContent = `$${price}`;
+      usernameError.textContent = "";
+      orderResult.hidden = true;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      mcUsername.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".buy-btn[data-rank]").forEach((btn) => {
+      btn.addEventListener("click", () => openModal(btn.dataset.rank, btn.dataset.label, btn.dataset.price));
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    document.getElementById("continueBtn").addEventListener("click", () => {
+      const ign = mcUsername.value.trim();
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(ign)) {
+        usernameError.textContent = "Enter a valid Minecraft username (3-16 letters, numbers, or underscores).";
+        return;
+      }
+      usernameError.textContent = "";
+
+      const note = `${selectedLabel} - ${ign}`;
+      noteText.textContent = note;
+      document.getElementById("resultAmt").textContent = `$${selectedPrice}`;
+      document.getElementById("resultUser").textContent = ign;
+      openCashAppLink.href = `https://cash.app/${CASHTAG}/${selectedPrice}`;
+      orderResult.hidden = false;
+    });
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => (btn.textContent = old), 1500);
+      } catch {
+        btn.textContent = "Error";
+      }
+    }
+
+    document.getElementById("copyNoteBtn").addEventListener("click", (e) => copyText(noteText.textContent, e.target));
+    document.getElementById("copyTagBtn").addEventListener("click", (e) => copyText(CASHTAG, e.target));
+  </script>
 </body>
 </html>
